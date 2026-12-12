@@ -25,6 +25,12 @@ RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} \
   go build -trimpath -ldflags="-s -w" -o /mcp-oauth2 .
 
 FROM kong:3.9
+# Pull in security fixes for base OS packages (e.g. glibc) that the upstream
+# kong image has not been rebuilt with yet.
+USER root
+RUN apt-get update \
+  && apt-get upgrade -y --no-install-recommends \
+  && rm -rf /var/lib/apt/lists/*
 COPY --from=build /mcp-oauth2 /usr/local/bin/mcp-oauth2
 USER kong
 HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \
