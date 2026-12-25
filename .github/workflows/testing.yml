@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        go: [1.26, 1.27]
+        go: [1.27]
     runs-on: ubuntu-latest
     name: lint @ Go ${{ matrix.go }}
     steps:
@@ -38,7 +38,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        go: [1.26, 1.27]
+        go: [1.27]
     runs-on: ubuntu-latest
     name: test @ Go ${{ matrix.go }}
     steps:

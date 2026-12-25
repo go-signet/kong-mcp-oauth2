@@ -1,6 +1,6 @@
 module github.com/go-authgate/kong-mcp-oauth2/tools
 
-go 1.26.12
+go 1.27.4
 
 tool github.com/golangci/golangci-lint/v2/cmd/golangci-lint
 
