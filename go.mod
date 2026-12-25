@@ -1,6 +1,6 @@
 module github.com/go-authgate/kong-mcp-oauth2
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/Kong/go-pdk v0.11.2
