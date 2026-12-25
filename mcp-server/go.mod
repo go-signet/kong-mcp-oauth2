@@ -1,6 +1,6 @@
 module github.com/go-authgate/kong-mcp-oauth2/mcp-server
 
-go 1.26.12
+go 1.27.4
 
 require github.com/modelcontextprotocol/go-sdk v1.9.1
 
