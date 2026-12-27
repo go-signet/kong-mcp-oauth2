@@ -24,7 +24,7 @@ COPY . .
 RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} \
   go build -trimpath -ldflags="-s -w" -o /mcp-oauth2 .
 
-FROM kong:3.9
+FROM kong:3.9 AS runtime
 # Pull in security fixes for base OS packages (e.g. glibc) that the upstream
 # kong image has not been rebuilt with yet.
 USER root

@@ -79,5 +79,8 @@ jobs:
           push: true
           tags: ${{ steps.docker-meta.outputs.tags }}
           labels: ${{ steps.docker-meta.outputs.labels }}
+          # Always rebuild the final stage: a cached "apt-get upgrade" would publish
+          # older packages than the ones scanned above.
+          no-cache-filters: runtime
           cache-from: type=registry,ref=ghcr.io/${{ env.REPO }}:buildcache
           cache-to: type=registry,ref=ghcr.io/${{ env.REPO }}:buildcache,mode=max
